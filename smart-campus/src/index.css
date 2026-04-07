@@ -1,0 +1,628 @@
+/* ========= GLOBAL RESET ========= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #ffffff; /* plain white everywhere */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* ========= LAYOUT SHELL ========= */
+
+.layout-root {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.layout-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* (old helper, fine to keep if something uses it) */
+.layout-shell {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  justify-content: center;
+  padding: 80px 16px 40px;
+  background: transparent;
+}
+
+.layout-main {
+  width: 100%;
+  max-width: 1120px;
+}
+
+/* Page sections sit above everything */
+.page,
+header {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== LINKS ===== */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Simple grid helper for mobile */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Root app wrapper */
+.app-root {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ========= AUTH PAGE CENTERING ========= */
+
+/* This wraps the login/register card */
+.auth-page-wrapper {
+  min-height: calc(100vh - 0px); /* full viewport (no header on auth) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optional: keeps card from stretching weirdly */
+.auth-3d-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ========= LOGIN / REGISTER CARD ========= */
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 32px 30px;
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.12);
+}
+
+/* Top ORGANIZER / PARTICIPANT pills */
+.auth-role-toggle {
+  display: flex;
+  background: #e4e7fb;
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.role-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.role-pill.active {
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.4);
+}
+
+/* Login / Register toggle */
+.auth-mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 16px;
+}
+
+.auth-mode-toggle .mode-link {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #a0a0b8;
+  cursor: pointer;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.auth-mode-toggle .mode-link.active {
+  color: #1e1b4b;
+  border-bottom-color: #4f46e5;
+}
+
+/* Title */
+.auth-title {
+  text-align: center;
+  margin: 14px 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Form layout */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Inputs */
+.auth-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  background: #f9fafb;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.auth-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.1);
+}
+
+/* Error text */
+.auth-error {
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin-top: 2px;
+}
+
+/* Primary submit button */
+.auth-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 999px;
+  border: none;
+  padding: 11px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.45);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Google button */
+.auth-google-btn {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.auth-google-btn:hover {
+  background: #f9fafb;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 22px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .auth-role-toggle {
+    margin-bottom: 12px;
+  }
+}
+
+/* ========= HEADER LOGOUT BUTTON ========= */
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: #4f5bd5;
+  transform: scale(1.1);
+}
+
+/* ========= EVENT CARDS ========= */
+
+.event-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.event-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.event-image-wrapper {
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.08);
+}
+
+.event-image-placeholder {
+  height: 180px;
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.event-placeholder-icon {
+  font-size: 32px;
+}
+
+.event-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #4f46e5;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.event-card:hover .event-tag {
+  background: #3730a3;
+}
+
+.event-body {
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.event-card:hover .event-body h3 {
+  color: #4f46e5;
+}
+
+/* ========= QR SECTION ========= */
+
+.event-qr-section {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(79, 70, 229, 0.04);
+  border: 1px dashed rgba(79, 70, 229, 0.2);
+  text-align: center;
+}
+
+.event-qr-text {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.event-qr-wrapper {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  margin-bottom: 8px;
+}
+
+.event-qr-id {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.hero--events {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.event-stats-row {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.event-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.event-detail-layout {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 32px;
+}
+@media (max-width: 900px) {
+  .event-detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.event-about-card,
+.event-register-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+.event-info-list .info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.info-label {
+  color: #6b7280;
+}
+.info-value {
+  font-weight: 500;
+  color: #111827;
+}
+.event-register-form {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+.field-label {
+  color: #374151;
+  font-weight: 500;
+}
+.field-input {
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 9px 10px;
+  font-size: 0.9rem;
+}
+.field-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.1);
+}
+/* ===== Event register form – left aligned labels ===== */
+
+.event-register-card {
+  text-align: left;         /* stop centering everything in the card */
+}
+
+/* form layout */
+.event-register-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* each field row: label on left, input on right */
+.event-register-form .field-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* label column */
+.event-register-form .field-label {
+  flex: 0 0 110px;          /* fixed label width */
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+}
+
+/* input column */
+.event-register-form .field-input {
+  flex: 1;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 9px 10px;
+  font-size: 0.9rem;
+}
+
+.event-register-form .field-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.1);
+}
+
+/* stack nicely on mobile */
+@media (max-width: 640px) {
+  .event-register-form .field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .event-register-form .field-label {
+    flex: none;
+  }
+}
+/* Make the whole register card left-aligned, not centered */
+.event-register-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  text-align: left;          /* IMPORTANT */
+}
+
+/* Form rows: label on left, input on right */
+.event-register-form {
+  margin-top: 12px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+/* Fixed width label, right-aligned text */
+.field-label {
+  width: 120px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-align: right;
+}
+
+/* Input takes remaining space */
+.field-input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.field-input:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.15);
+}
+
+/* On small screens, stack label above input */
+@media (max-width: 640px) {
+  .field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-label {
+    width: 100%;
+    text-align: left;
+  }
+}
+/* Card itself: left-aligned content */
+.event-register-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  text-align: left;         /* ✅ no more centering everything */
+}
+
+/* Form container */
+.event-register-form {
+  margin-top: 16px;
+}
+
+/* One row = label + input side by side */
+.field-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;  /* label fixed, input flex */
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* Label on the left */
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+  text-align: right;
+}
+
+/* Input on the right */
+.field-input {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.field-input:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.15);
+}
+
+/* Mobile: stack label above input */
+@media (max-width: 640px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .field-label {
+    text-align: left;
+  }
+}
